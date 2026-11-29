@@ -29,7 +29,7 @@ jobs:
           cp BoardDashboard.swift P4CANApp.swift Info.plist "$build_dir/P4CAN/"
           cp project.pbxproj "$build_dir/P4CAN.xcodeproj/"
           cp P4CAN.xcscheme "$build_dir/P4CAN.xcodeproj/xcshareddata/xcschemes/"
-          cp build-ipa.sh "$build_dir/"
+          tr -d '\r' < build-ipa.sh > "$build_dir/build-ipa.sh"
           bash "$build_dir/build-ipa.sh"
           mkdir -p dist
           cp "$build_dir/dist/P4CAN-unsigned.ipa" dist/
