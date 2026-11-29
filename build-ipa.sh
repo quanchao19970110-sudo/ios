@@ -14,7 +14,7 @@ app="$build/Build/Products/Release-iphoneos/P4CAN.app"
 test -f "$app/P4CAN"
 test -f "$app/Info.plist"
 test ! -d "$app/_CodeSignature"
-xcrun lipo -verify_arch arm64 "$app/P4CAN"
+xcrun lipo -archs "$app/P4CAN" | grep -qw arm64
 
 mkdir "$build/Payload"
 ditto "$app" "$build/Payload/P4CAN.app"
