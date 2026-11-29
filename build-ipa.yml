@@ -1,0 +1,22 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash build-ipa.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: P4CAN-unsigned-IPA
+          path: dist/P4CAN-unsigned.ipa
+          if-no-files-found: error
+
