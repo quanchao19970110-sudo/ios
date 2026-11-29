@@ -1,0 +1,40 @@
+name: Build unsigned iOS IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-ipa.yml'
+      - '*.swift'
+      - '*.plist'
+      - '*.pbxproj'
+      - '*.xcscheme'
+      - 'build-ipa.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare Xcode project and build IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          build_dir="$(mktemp -d)"
+          mkdir -p "$build_dir/P4CAN" "$build_dir/P4CAN.xcodeproj/xcshareddata/xcschemes"
+          cp BoardDashboard.swift P4CANApp.swift Info.plist "$build_dir/P4CAN/"
+          cp project.pbxproj "$build_dir/P4CAN.xcodeproj/"
+          cp P4CAN.xcscheme "$build_dir/P4CAN.xcodeproj/xcshareddata/xcschemes/"
+          cp build-ipa.sh "$build_dir/"
+          bash "$build_dir/build-ipa.sh"
+          mkdir -p dist
+          cp "$build_dir/dist/P4CAN-unsigned.ipa" dist/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: P4CAN-unsigned-IPA
+          path: dist/P4CAN-unsigned.ipa
+          if-no-files-found: error
